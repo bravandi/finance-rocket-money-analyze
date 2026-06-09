@@ -1,0 +1,15 @@
+dist/
+.local-settings.json
+.DS_Store
+
+# Local financial exports and generated data artifacts.
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.ofx
+*.qfx
+*.qif
+public/screenshot*.png
+public/screenshot*.jpg
+public/screenshot*.jpeg

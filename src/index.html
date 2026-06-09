@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Monthly Transaction Breakdown</title>
+    <meta
+      name="description"
+      content="Monthly household spending and payment ownership dashboard."
+    >
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="dashboard-shell">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="title-block">
+            <span class="eyebrow">Household finance</span>
+            <h1>Monthly transaction breakdown</h1>
+          </div>
+
+          <div class="topbar-controls">
+            <label class="field-label">
+              <span>Month</span>
+              <select class="select-control" id="monthSelect"></select>
+            </label>
+            <span class="status-pill status-loading" id="saveStatus">Loading</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="dashboard-content">
+        <section class="notice-panel hidden" id="noticePanel"></section>
+
+        <section class="metric-grid" id="metricGrid" aria-label="Monthly totals"></section>
+
+        <section class="section-band">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Spending</span>
+              <h2 id="spendingTitle">Monthly by person</h2>
+            </div>
+            <span class="data-range" id="dataRange">Loading rows</span>
+          </div>
+          <div class="bar-list" id="spendingBars"></div>
+        </section>
+
+        <div class="split-grid">
+          <section class="panel">
+            <div class="panel-header">
+              <span class="eyebrow">Payments</span>
+              <h2>Share by account owner</h2>
+            </div>
+            <div class="bar-list compact" id="debtOwnerBars"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <span class="eyebrow">Debt service</span>
+              <h2>Credit cards and mortgages</h2>
+            </div>
+            <div class="bar-list compact" id="paymentKindBars"></div>
+          </section>
+        </div>
+
+        <section class="section-band">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Accounts</span>
+              <h2>Ownership for payment sources</h2>
+            </div>
+            <div class="action-row">
+              <button class="ghost-button" type="button" id="exportSettings">Export</button>
+              <button class="ghost-button" type="button" id="importSettingsButton">Import</button>
+              <button class="ghost-button danger" type="button" id="resetSettings">Reset</button>
+              <input hidden type="file" id="importSettings" accept="application/json,.json">
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Account</th>
+                  <th>Institution</th>
+                  <th>Type</th>
+                  <th>Month payments</th>
+                  <th>Owner</th>
+                </tr>
+              </thead>
+              <tbody id="accountRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section-band last">
+          <div class="section-heading transaction-heading">
+            <div>
+              <span class="eyebrow">Transactions</span>
+              <h2>Assignments</h2>
+            </div>
+            <div class="transaction-controls">
+              <div class="segmented" aria-label="Transaction mode">
+                <button class="active" type="button" data-mode="spending">Spending</button>
+                <button type="button" data-mode="payments">Payments</button>
+                <button type="button" data-mode="all">All</button>
+              </div>
+              <select class="select-control compact-select" id="personFilter">
+                <option value="All">All people</option>
+                <option value="Unassigned">Unassigned</option>
+                <option value="Cyrus">Cyrus</option>
+                <option value="Fariba">Fariba</option>
+                <option value="Zahra">Zahra</option>
+              </select>
+              <input class="search-control" id="searchControl" placeholder="Search">
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Account</th>
+                  <th>Amount</th>
+                  <th>Person</th>
+                </tr>
+              </thead>
+              <tbody id="transactionRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
